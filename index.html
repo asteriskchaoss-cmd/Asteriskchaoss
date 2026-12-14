@@ -565,57 +565,75 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
       <p class="an-message">There are things in this archive that were never meant to become part of the collection.</p>
       <p class="an-message">The catalogue does not remember creating them.<br>They remember being here.</p>
       <p class="an-corrupt">[ RECORD TERMINATED ]</p>
-      <div class="an-f(()=>{
-  const root=document.documentElement, museum=document.getElementById('museum');
-  const counter=document.getElementById('f-count'), trigger=document.getElementById('wc-signal-trigger'), panel=document.getElementById('wc-signal'), close=document.getElementById('wc-signal-close');
-  const copy=document.getElementById('wc-signal-copy'), heading=document.getElementById('wc-signal-heading'), status=document.getElementById('wc-signal-status'), nodeButton=document.getElementById('wc-node-open');
-  if(!counter||!trigger||!panel||!close||!copy||!heading||!status||!nodeButton)return;
+      <div class="an-foot">DO NOT ASSUME THIS IS THE ONLY COPY.</div>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{
+  const root=document.documentElement;
+  const museum=document.getElementById('museum');
+  const counter=document.getElementById('f-count');
+  const trigger=document.getElementById('wc-signal-trigger');
+  const panel=document.getElementById('wc-signal');
+  const close=document.getElementById('wc-signal-close');
+  const copy=document.getElementById('wc-signal-copy');
+  const heading=document.getElementById('wc-signal-heading');
+  const status=document.getElementById('wc-signal-status');
+  const nodeButton=document.getElementById('wc-node-open');
+  if(!counter||!trigger||!panel||!close||!copy||!heading||!status||!nodeButton||!museum)return;
+
   const visited=new Set();
   const transmissions=[
     {id:'01',lines:['ARCHIVE NODE 05 — ONLINE','THE COLLECTION IS NOT COMPLETE.','SOME THINGS WERE NEVER CATALOGUED.'],status:'END OF TRANSMISSION · 00:00:05',action:'[ ACCESS ARCHIVE NODE 05 ]'},
     {id:'02',lines:['A SECOND INDEX HAS BEEN FOUND.','IT DOES NOT MATCH THE FIRST.','FIVE ENTRIES HAVE NO CORRESPONDING WORK.'],status:'SIGNAL LOST · 00:00:08',action:'[ INSPECT ARCHIVE NODE 05 ]'},
     {id:'03',lines:['THIS TRANSMISSION DID NOT COME FROM THE ARCHIVE.','DO NOT ANSWER THE NEXT SIGNAL.','IT MAY ALREADY KNOW YOUR WORDS.'],status:'SOURCE UNKNOWN · 00:00:03',action:'[ OPEN ARCHIVE NODE 05 ]'}
   ];
-  const alreadyRead=()=>{try{return sessionStorage.getItem('asteriskchaos-signal-read')==='1'}catch(e){return false}};
-  function currentTransmission(){
-    let n=0;
-    try{n=parseInt(localStorage.getItem('asteriskchaos-signal-count')||'0',10)||0}catch(e){}
-    return transmissions[n%transmissions.length];
-  }
+  let transmissionIndex=0;
+  try{transmissionIndex=parseInt(localStorage.getItem('asteriskchaos-signal-count')||'0',10)||0}catch(e){}
+
+  function currentTransmission(){return transmissions[transmissionIndex%transmissions.length]}
   function check(){
-    const value=(counter.textContent.split('/')[0]||'').trim();
-    if(/^\d+$/.test(value))visited.add(value);
     const inWebcore=root.dataset.theme==='webcore'&&museum.style.display==='block';
-    if(!inWebcore){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');trigger.setAttribute('aria-expanded','false')}
-    const active=inWebcore&&visited.size>=5&&!alreadyRead();
+    if(inWebcore){
+      const value=(counter.textContent.split('/')[0]||'').trim();
+      if(/^\d+$/.test(value))visited.add(value);
+    }else{
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden','true');
+      trigger.setAttribute('aria-expanded','false');
+    }
+    const active=inWebcore&&visited.size>=5;
     if(active)trigger.textContent='SIGNAL DETECTED · '+currentTransmission().id;
     trigger.classList.toggle('ready',active);
   }
   function open(){
-    if(root.dataset.theme!=='webcore')return;
+    if(root.dataset.theme!=='webcore'||visited.size<5)return;
     const transmission=currentTransmission();
     heading.textContent='INCOMING TRANSMISSION // '+transmission.id;
     copy.replaceChildren(...transmission.lines.map(line=>{const p=document.createElement('p');p.textContent=line;return p}));
     status.textContent=transmission.status;
     nodeButton.textContent=transmission.action;
     trigger.textContent='SIGNAL DETECTED · '+transmission.id;
-    panel.classList.add('open');panel.setAttribute('aria-hidden','false');trigger.setAttribute('aria-expanded','true');
-    try{
-      sessionStorage.setItem('asteriskchaos-signal-read','1');
-      localStorage.setItem('asteriskchaos-signal-count',String((parseInt(localStorage.getItem('asteriskchaos-signal-count')||'0',10)||0)+1));
-    }catch(e){}
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden','false');
+    trigger.setAttribute('aria-expanded','true');
+
+    // Every transmission consumes five distinct artwork views, then the next one is queued.
+    visited.clear();
+    transmissionIndex=(transmissionIndex+1)%transmissions.length;
+    try{localStorage.setItem('asteriskchaos-signal-count',String(transmissionIndex))}catch(e){}
     trigger.classList.remove('ready');
     if(typeof gtag==='function')gtag('event','webcore_signal_open',{signal_id:transmission.id});
     close.focus({preventScroll:true});
   }
   function shut(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');trigger.setAttribute('aria-expanded','false')}
-  trigger.addEventListener('click',open);close.addEventListener('click',shut);
+  trigger.addEventListener('click',open);
+  close.addEventListener('click',shut);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))shut()});
   new MutationObserver(check).observe(counter,{childList:true,characterData:true,subtree:true});
   new MutationObserver(check).observe(root,{attributes:true,attributeFilter:['data-theme']});
   new MutationObserver(check).observe(museum,{attributes:true,attributeFilter:['style']});
-  check();
-})();ver(check).observe(museum,{attributes:true,attributeFilter:['style']});
   check();
 })();
 </script>
