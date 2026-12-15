@@ -1030,6 +1030,9 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
 #frequency.open{display:flex;align-items:center;justify-content:center}
 #frequency .fr-shell{width:min(760px,100%);border:1px solid #52665c;background:linear-gradient(145deg,#18211d,#0a100e 68%);box-shadow:0 18px 70px #000;padding:clamp(16px,4vw,30px);position:relative;overflow:hidden}
 #frequency .fr-shell:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#b8d7c0 4px,transparent 5px 7px)}
+#frequency .fr-shell:after{content:"";position:absolute;inset:-42%;z-index:0;pointer-events:none;opacity:.16;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 34px,rgba(150,205,160,.24) 35px,transparent 36px 69px);animation:fr-radar-drift 28s linear infinite;transform-origin:center}
+#frequency .fr-shell>*{position:relative;z-index:1}
+@keyframes fr-radar-drift{0%{transform:rotate(0deg) scale(.96)}50%{transform:rotate(180deg) scale(1.04)}100%{transform:rotate(360deg) scale(.96)}}
 #frequency .fr-top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #405348;padding-bottom:13px;font-size:9px;letter-spacing:.18em;color:#91a99a}
 #frequency button{font:inherit;cursor:pointer}
 #frequency .fr-back{background:none;border:0;color:#b5c5b8;font-size:10px;letter-spacing:.1em;padding:7px 0}
@@ -1039,26 +1042,24 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
 #frequency .fr-readout{font-size:clamp(34px,9vw,58px);letter-spacing:.06em;color:#a9e2b0;text-shadow:0 0 12px #65c77a;font-variant-numeric:tabular-nums}
 #frequency .fr-unit{font-size:10px;letter-spacing:.2em;color:#73977b;margin-left:8px}
 #frequency .fr-status{font-size:9px;letter-spacing:.18em;color:#8fa995;margin-top:12px;min-height:14px}
-#frequency .fr-noise{height:30px;margin-top:15px;opacity:.2;background:repeating-linear-gradient(90deg,#b7d5bb 0 1px,transparent 1px 3px);background-size:7px 100%;transition:opacity .2s}
+#frequency .fr-noise{height:30px;margin-top:15px;opacity:.2;background:repeating-linear-gradient(90deg,#b7d5bb 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 45%,rgba(145,210,155,.35) 50%,transparent 55%);background-size:7px 100%,100% 100%;background-position:0 0,0 0;transition:opacity .2s;animation:fr-static-drift 1.8s steps(5,end) infinite}
+@keyframes fr-static-drift{0%{background-position:0 0,0 0;filter:brightness(.8)}50%{background-position:19px 0,0 0;filter:brightness(1.35)}100%{background-position:41px 0,0 0;filter:brightness(.9)}}
 #frequency .fr-dial-wrap{margin:28px auto 18px;max-width:580px}
 #frequency .fr-scale{display:flex;justify-content:space-between;color:#7f9986;font-size:8px;letter-spacing:.12em;margin-bottom:10px}
 #frequency input[type=range]{width:100%;accent-color:#9cc7a2;touch-action:pan-y}
 #frequency .fr-markers{display:flex;justify-content:space-between;color:#65796b;font-size:8px;margin-top:8px}
-#frequency .fr-meter{height:5px;background:#202c25;margin:22px 0 8px;overflow:hidden}
-#frequency .fr-meter i{display:block;width:0;height:100%;background:#a5d8aa;box-shadow:0 0 12px #8fe59b;transition:width .12s}
-#frequency .fr-meter-label{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.13em;color:#7f9986}
 #frequency .fr-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:1px solid #405348;color:#718678;font-size:8px;letter-spacing:.12em}
 #frequency .fr-reset{border:1px solid #536b5b;background:transparent;color:#b7cbb9;padding:9px 12px;font-size:8px;letter-spacing:.14em}
 #frequency .fr-message{min-height:42px;text-align:center;padding:15px 4px 0;color:#b7cbb9;font:italic 14px/1.6 Georgia,serif}
 #frequency .fr-found{color:#d6e8d6;text-shadow:0 0 12px #77d68c}
 @media(max-width:480px){#frequency{padding:10px}#frequency .fr-shell{padding:15px}#frequency .fr-screen{padding:15px 8px}}
-@media(prefers-reduced-motion:reduce){#frequency *{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#frequency *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* VESPER — a phosphor-lit receiver archive */
 :root[data-theme="vesper"]{--paper:#080d0a;--ink:#c8d7c9;--muted:#718978;--line:#263b2d}
 :root[data-theme="vesper"] body{background:#080d0a;color:#c8d7c9;font-family:"Courier New",Courier,monospace}
 :root[data-theme="vesper"] header{background:rgba(8,13,10,.96);border-bottom:1px solid #314b38}
-:root[data-theme="vesper"] .symbol,:root[data-theme="vesper"] .about-symbol,:root[data-theme="vesper"] .brand-mark{filter:brightness(0) saturate(100%) invert(77%) sepia(12%) saturate(550%) hue-rotate(78deg) brightness(91%)}
+:root[data-theme="vesper"] .symbol,:root[data-theme="vesper"] .about-symbol,:root[data-theme="vesper"] .brand-mark{filter:invert(1) sepia(18%) saturate(520%) hue-rotate(82deg) brightness(1.08);mix-blend-mode:screen;object-fit:contain}
 :root[data-theme="vesper"] .mark{color:#9eb9a2}
 :root[data-theme="vesper"] .art-media,:root[data-theme="vesper"] .detail-image{background:#050906;border-color:#263b2d}
 :root[data-theme="vesper"] .category,:root[data-theme="vesper"] .number,:root[data-theme="vesper"] .footer,:root[data-theme="vesper"] .instagram-label,:root[data-theme="vesper"] .instagram-arrow,:root[data-theme="vesper"] .hero p,:root[data-theme="vesper"] .page p,:root[data-theme="vesper"] .detail-copy p,:root[data-theme="vesper"] .filter{color:#829b87}
@@ -1082,7 +1083,7 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
   <div class="fr-sub">SHORTWAVE RECEIVER · BAND 01</div>
   <div class="fr-screen">
    <div><span class="fr-readout" id="fr-value">72.0</span><span class="fr-unit">MHz</span></div>
-   <div class="fr-status" id="fr-status">CARRIER NOT ACQUIRED</div>
+   <div class="fr-status" id="fr-status">SCANNING BAND</div>
    <div class="fr-noise" id="fr-noise"></div>
   </div>
   <div class="fr-dial-wrap">
@@ -1090,9 +1091,7 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
    <input id="fr-tuner" type="range" min="700" max="900" step="1" value="720" aria-label="Tune frequency">
    <div class="fr-markers"><span>LOW</span><span>FREQUENCY / MHz</span><span>HIGH</span></div>
   </div>
-  <div class="fr-meter"><i id="fr-meter-fill"></i></div>
-  <div class="fr-meter-label"><span>SIGNAL STRENGTH</span><span id="fr-strength">—</span></div>
-  <div class="fr-message" id="fr-message">There is something beneath the static.</div>
+  <div class="fr-message" id="fr-message">The band is open. Nothing is guaranteed to answer.</div>
   <div class="fr-audio-row"><button class="fr-listen" id="fr-listen" type="button" hidden>REPLAY SIGNAL</button><span class="fr-audio-state" id="fr-audio-state" aria-live="polite"></span></div>
   <div class="fr-foot"><span>MANUAL TUNING ONLY</span><button class="fr-reset" id="fr-reset" type="button">RESET DIAL</button></div>
  </div>
@@ -1102,33 +1101,57 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
 (()=>{
  const panel=document.getElementById('frequency');
  if(!panel)return;
- const tuner=document.getElementById('fr-tuner'),value=document.getElementById('fr-value'),status=document.getElementById('fr-status'),noise=document.getElementById('fr-noise'),fill=document.getElementById('fr-meter-fill'),strength=document.getElementById('fr-strength'),message=document.getElementById('fr-message');
- const target=834,close=document.getElementById('fr-close'),listen=document.getElementById('fr-listen'),audioState=document.getElementById('fr-audio-state');
- let acquired=false,audioContext=null,currentOscillator=null,playing=false,playTimer=null;
- const transmission=['...-','.','...','.--.','.','.-.'];
+ const tuner=document.getElementById('fr-tuner'),value=document.getElementById('fr-value'),status=document.getElementById('fr-status'),noise=document.getElementById('fr-noise'),message=document.getElementById('fr-message');
+ const close=document.getElementById('fr-close'),listen=document.getElementById('fr-listen'),audioState=document.getElementById('fr-audio-state');
+ const morse={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+ const signals=[
+  {id:'static-01',kind:'silence',weight:30,text:'Only the receiver noise. No carrier.'},
+  {id:'fragment-02',kind:'text',weight:24,text:'“The room was empty when we heard the second voice.”'},
+  {id:'fragment-03',kind:'text',weight:18,text:'“Do not adjust the antenna. It is already pointed at you.”'},
+  {id:'fragment-04',kind:'text',weight:13,text:'“A name was removed from the recording. The silence remained.”'},
+  {id:'morse-05',kind:'morse',weight:8,code:'STAY',text:'A narrow-band transmission. The signal repeats.'},
+  {id:'morse-06',kind:'morse',weight:5,code:'BELOW',text:'A weak transmission, repeating from somewhere beneath the band.'},
+  {id:'morse-07',kind:'morse',weight:2,code:'LOOK',text:'A short transmission. No station identification.'},
+  {id:'vesper',kind:'morse',weight:0,code:'VESPER',text:'“...we thought the receiver had been disconnected.”',secret:true}
+ ];
+ let acquired=false,activeSignal=null,target=834,audioContext=null,currentOscillator=null,playing=false,playTimer=null,lastSignal='',openCount=0;
+ try{openCount=Number(localStorage.getItem('asteriskchaos-frequency-count')||0)||0}catch(e){}
+ function weightedSignal(){
+  // The hidden VESPER carrier is deliberately uncommon; its chance rises only slightly with repeated visits.
+  const pool=signals.filter(x=>!x.secret);
+  const roll=Math.random();
+  if(roll < Math.min(.018+openCount*.00035,.045))return signals.find(x=>x.id==='vesper');
+  let choices=pool.filter(x=>x.id!==lastSignal);
+  if(!choices.length)choices=pool;
+  const total=choices.reduce((n,x)=>n+x.weight,0);let pick=Math.random()*total;
+  for(const item of choices){pick-=item.weight;if(pick<=0)return item}
+  return choices[0];
+ }
  function stopMorse(){
   if(currentOscillator){try{currentOscillator.stop()}catch(e){}currentOscillator=null}
-  clearTimeout(playTimer);playing=false;listen.disabled=false;listen.textContent='REPLAY SIGNAL';audioState.textContent='';
+  clearTimeout(playTimer);playing=false;listen.disabled=false;listen.textContent='REPLAY SIGNAL';
  }
  function playMorse(){
-  if(!acquired||playing)return;
+  if(!acquired||!activeSignal||activeSignal.kind!=='morse'||playing)return;
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   if(!AudioContextClass){audioState.textContent='AUDIO UNAVAILABLE';return}
   try{
    audioContext=audioContext||new AudioContextClass();
    const begin=()=>{
-    if(!acquired)return;
+    if(!acquired||!activeSignal)return;
     stopMorse();playing=true;listen.disabled=true;listen.textContent='TRANSMITTING';audioState.textContent='';
     const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-    currentOscillator=osc;osc.type='sine';osc.frequency.value=620;gain.gain.value=0;osc.connect(gain);gain.connect(audioContext.destination);
-    const dot=.105,dash=dot*3,intra=dot,letterGap=dot*3;let t=audioContext.currentTime+.06;
-    transmission.forEach((letter,li)=>{
-     [...letter].forEach((symbol,si)=>{
+    currentOscillator=osc;osc.type='sine';osc.frequency.value=activeSignal.secret?620:Math.floor(470+Math.random()*260);gain.gain.value=0;osc.connect(gain);gain.connect(audioContext.destination);
+    const dot=.105,dash=dot*3,intra=dot,letterGap=dot*3,wordGap=dot*7;let t=audioContext.currentTime+.06;
+    const letters=[...activeSignal.code];
+    letters.forEach((letter,li)=>{
+     const pattern=morse[letter];
+     [...pattern].forEach((symbol,si)=>{
       const duration=symbol==='.'?dot:dash;
-      gain.gain.setValueAtTime(0,t);gain.gain.setValueAtTime(.14,t+.008);gain.gain.setValueAtTime(.14,t+duration-.008);gain.gain.setValueAtTime(0,t+duration);
+      gain.gain.setValueAtTime(0,t);gain.gain.setValueAtTime(.13,t+.008);gain.gain.setValueAtTime(.13,t+duration-.008);gain.gain.setValueAtTime(0,t+duration);
       t+=duration+intra;
      });
-     if(li<transmission.length-1)t+=letterGap-intra;
+     if(li<letters.length-1)t+=letterGap-intra;
     });
     osc.onended=()=>{if(currentOscillator===osc){currentOscillator=null;playing=false;listen.disabled=false;listen.textContent='REPLAY SIGNAL';audioState.textContent='END OF TRANSMISSION'}};
     osc.start();osc.stop(t+.03);
@@ -1136,26 +1159,47 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
    if(audioContext.state==='suspended')audioContext.resume().then(begin).catch(()=>{audioState.textContent='AUDIO BLOCKED'});else begin();
   }catch(e){playing=false;listen.disabled=false;audioState.textContent='AUDIO UNAVAILABLE'}
  }
+ function chooseCarrier(){
+  activeSignal=weightedSignal();lastSignal=activeSignal.id;
+  // Every visit gets a new carrier. The hidden VESPER signal remains at its original coordinate.
+  target=activeSignal.secret?834:Math.floor(700+Math.random()*201);
+  acquired=false;stopMorse();listen.hidden=true;audioState.textContent='';status.textContent='SCANNING BAND';status.classList.remove('fr-found');
+  message.textContent='The band is open. Nothing is guaranteed to answer.';
+  tuner.value=700;value.textContent='70.0';noise.style.opacity='.32';noise.style.backgroundPosition='0 0';
+ }
  function update(){
-  const n=Number(tuner.value),distance=Math.abs(n-target),power=Math.max(0,Math.round(100-distance*2.1));
+  const n=Number(tuner.value),distance=Math.abs(n-target);
   value.textContent=(n/10).toFixed(1);
-  fill.style.width=power+'%';strength.textContent=power+'%';
-  noise.style.opacity=(.08+(100-power)/115).toFixed(2);
+  // Static changes subtly with the dial, but there is no proximity meter or percentage.
+  noise.style.opacity=(.16+Math.min(distance/200,.32)).toFixed(2);
   noise.style.backgroundPosition=(n*3)+'px 0';
-  if(distance<=1){
-   if(!acquired){acquired=true;status.textContent='CARRIER LOCKED';status.classList.add('fr-found');message.innerHTML='“...we thought the receiver had been disconnected.”<br><span style="font:9px Courier New;letter-spacing:.16em">TRANSMISSION 08.34 / RECOVERED</span>';listen.hidden=false;if(typeof gtag==='function')gtag('event','frequency_signal_found',{signal_id:'084'});playMorse()}
-  }else{
-   if(acquired)stopMorse();acquired=false;listen.hidden=true;status.classList.remove('fr-found');
-   status.textContent=power>78?'SIGNAL NEARBY':power>42?'WEAK CARRIER DETECTED':'CARRIER NOT ACQUIRED';
-   message.textContent=power>78?'Hold the dial. Something is coming through.':power>42?'A fragment of a signal is buried here.':'There is something beneath the static.';
+  if(distance<=0){
+   if(!acquired){
+    acquired=true;status.textContent='CARRIER LOCKED';status.classList.add('fr-found');
+    if(activeSignal.kind==='silence'){
+     message.textContent='Carrier locked. No voice. No sequence. Only the open line.';
+    }else{
+     message.textContent=activeSignal.text;
+     if(activeSignal.kind==='morse')listen.hidden=false;
+    }
+    if(activeSignal.secret){if(typeof gtag==='function')gtag('event','frequency_signal_found',{signal_id:'084'})}
+    else if(typeof gtag==='function')gtag('event','frequency_signal_found',{signal_id:activeSignal.id});
+    if(activeSignal.kind==='morse')playMorse();
+   }
+  }else if(acquired){
+   stopMorse();acquired=false;listen.hidden=true;audioState.textContent='';status.classList.remove('fr-found');status.textContent='SCANNING BAND';message.textContent='The carrier has slipped away.';
   }
  }
- function open(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';update();tuner.focus({preventScroll:true})}
+ function open(){
+  chooseCarrier();
+  openCount++;try{localStorage.setItem('asteriskchaos-frequency-count',String(openCount))}catch(e){}
+  panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';update();tuner.focus({preventScroll:true});
+ }
  function closePanel(){stopMorse();panel.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  window.openFrequency=open;
  tuner.addEventListener('input',update);
  listen.addEventListener('click',playMorse);
- document.getElementById('fr-reset').addEventListener('click',()=>{stopMorse();tuner.value=720;update()});
+ document.getElementById('fr-reset').addEventListener('click',()=>{stopMorse();chooseCarrier();update()});
  close.addEventListener('click',closePanel);
  panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closePanel()});
