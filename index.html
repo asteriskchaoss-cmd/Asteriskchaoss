@@ -410,7 +410,7 @@ button.v-btn{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.wc-node-open{transition:none}}
 
 /* ASTERISKCHAOS — individual theme motion */
-:root[data-theme="basement"] body::before{
+:root[data-theme="basement"]::before{
  content:"";position:fixed;inset:0;z-index:149;pointer-events:none;opacity:.22;
  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,0,0,.16) 4px,transparent 5px 8px);
  animation:bs-scan 8s linear infinite;
@@ -453,9 +453,8 @@ button.v-btn{cursor:pointer}
  background:radial-gradient(ellipse at 18% 42%,var(--aura-glow),transparent 38%),radial-gradient(ellipse at 78% 62%,color-mix(in srgb,var(--aura-accent) 13%,transparent),transparent 42%);
  background-size:130% 130%;animation:au-drift 22s ease-in-out infinite alternate;
 }
-:root[data-theme="aura"] .feature-frame img{
- animation:au-breathe 9s ease-in-out infinite;
-}
+/* Keep the artwork still; only the surrounding atmosphere moves. */
+:root[data-theme="aura"] .feature-frame img{animation:none!important}
 @keyframes au-drift{from{transform:translate3d(-2%,1%,0) scale(.98)}to{transform:translate3d(2%,-1%,0) scale(1.04)}}
 @keyframes au-breathe{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-5px);filter:brightness(1.045)}}
 
@@ -471,10 +470,10 @@ button.v-btn{cursor:pointer}
 @keyframes pz-focus{0%,100%{transform:translate(0,0)}48%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}52%{transform:translate(0,0)}}
 
 @media(prefers-reduced-motion:reduce){
- :root[data-theme="basement"] body::before,:root[data-theme="basement"] .hero h1,:root[data-theme="basement"] .page h2,:root[data-theme="basement"] .art-media,
+ :root[data-theme="basement"]::before,:root[data-theme="basement"] .hero h1,:root[data-theme="basement"] .page h2,:root[data-theme="basement"] .art-media,
  :root[data-theme="xerox"] body::after,:root[data-theme="xerox"] .hero h1,:root[data-theme="xerox"] .page h2,
  :root[data-theme="collector"] body::before,:root[data-theme="collector"] .feature-frame img,
- :root[data-theme="aura"] body::before,:root[data-theme="aura"] .feature-frame img,
+ :root[data-theme="aura"] body::before,:root[data-theme="aura"]::before,:root[data-theme="aura"] .feature-frame img,
  :root[data-theme="puzzle"] body::before,:root[data-theme="puzzle"] .feature-frame img{animation:none!important}
 }
 
@@ -573,7 +572,7 @@ document.addEventListener('keydown',e=>{if(!jgEl.hidden&&e.key==='Escape')closeJ
 const ffr=document.getElementById('f-frame');let hT1,hT2,hX=0,hY=0;const hCancel=()=>{clearTimeout(hT1);clearTimeout(hT2);ffr.classList.remove('hold')};
 ffr.addEventListener('pointerdown',e=>{hX=e.clientX;hY=e.clientY;hCancel();hT1=setTimeout(()=>ffr.classList.add('hold'),900);hT2=setTimeout(()=>{hCancel();holdFired=true;openJigsaw(works[fi])},2000)});
 ffr.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-hX,e.clientY-hY)>12)hCancel()});['pointerup','pointercancel','pointerleave'].forEach(ev=>ffr.addEventListener(ev,hCancel));
-const GM=[{id:'simon',name:'FIVE ARMS',play:()=>openSimon()},{id:'slide',name:'SLIDING PUZZLE',play:w=>openPuzzle(w)},{id:'jigsaw',name:'JIGSAW',play:w=>openJigsaw(w)}];var gamesFound=[];try{gamesFound=JSON.parse(localStorage.getItem('asteriskchaos-games')||'[]').filter(i=>GM.some(g=>g.id===i))}catch(e){}
+const GM=[{id:'simon',name:'FIVE ARMS',play:()=>openSimon()},{id:'slide',name:'SLIDING PUZZLE',play:w=>openPuzzle(w)},{id:'jigsaw',name:'JIGSAW',play:w=>openJigsaw(w)},{id:'frequency',name:'THE FREQUENCY',play:()=>window.openFrequency()}];var gamesFound=[];try{gamesFound=JSON.parse(localStorage.getItem('asteriskchaos-games')||'[]').filter(i=>GM.some(g=>g.id===i))}catch(e){}if(!gamesFound.includes('frequency')){gamesFound.push('frequency');try{localStorage.setItem('asteriskchaos-games',JSON.stringify(gamesFound))}catch(e){}}
 function discoverGame(id,o){if(gamesFound.includes(id))return false;gamesFound.push(id);try{localStorage.setItem('asteriskchaos-games',JSON.stringify(gamesFound))}catch(e){}pendingToast.push('g:'+id);syncGames();if(typeof gtag==='function')gtag('event','game_discovered',{game_id:id});if(!(o&&o.defer))flushToast(900);return true}
 function syncGames(){const cnt=document.getElementById('games-count');if(!cnt)return;cnt.textContent=gamesFound.length+' / '+GM.length+' discovered';const ul=document.getElementById('gm-list');ul.innerHTML='';GM.forEach(g=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';if(gamesFound.includes(g.id)){b.innerHTML='<span>'+g.name+'</span><span>PLAY</span>';b.onclick=()=>{closeGames();g.play(works[fi])}}else{b.innerHTML='<span>■ ■ ■ ■ ■ ■</span><span>LOCKED</span>';b.disabled=true;b.setAttribute('aria-label','Locked game')}li.appendChild(b);ul.appendChild(li)});document.getElementById('gm-count').textContent=gamesFound.length+' OF '+GM.length+' SECRET GAMES FOUND';document.getElementById('gm-bar').innerHTML=GM.map(g=>'<i class="'+(gamesFound.includes(g.id)?'on':'')+'"></i>').join('')}
 const gmEl=document.getElementById('games');function openGames(){syncGames();document.getElementById('toast').hidden=true;gmEl.hidden=false;document.body.style.overflow='hidden';document.getElementById('gm-close').focus({preventScroll:true})}function closeGames(){gmEl.hidden=true;document.body.style.overflow=''}
@@ -1021,6 +1020,92 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
  trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealSecond();}});
  secondClose.addEventListener('click',closeSecond);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&second.classList.contains('open'))closeSecond();else if(e.key==='Escape'&&room.classList.contains('open'))hide()});
+})();
+</script>
+
+
+<style>
+/* THE FREQUENCY — analog receiver */
+#frequency{position:fixed;inset:0;z-index:950;display:none;overflow:auto;background:#090d0d;color:#c9d3c9;font-family:"Courier New",monospace;padding:clamp(14px,4vw,34px)}
+#frequency.open{display:flex;align-items:center;justify-content:center}
+#frequency .fr-shell{width:min(760px,100%);border:1px solid #52665c;background:linear-gradient(145deg,#18211d,#0a100e 68%);box-shadow:0 18px 70px #000;padding:clamp(16px,4vw,30px);position:relative;overflow:hidden}
+#frequency .fr-shell:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#b8d7c0 4px,transparent 5px 7px)}
+#frequency .fr-top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #405348;padding-bottom:13px;font-size:9px;letter-spacing:.18em;color:#91a99a}
+#frequency button{font:inherit;cursor:pointer}
+#frequency .fr-back{background:none;border:0;color:#b5c5b8;font-size:10px;letter-spacing:.1em;padding:7px 0}
+#frequency .fr-title{text-align:center;font:normal clamp(30px,7vw,54px)/1 Georgia,serif;letter-spacing:.04em;color:#d8e2d8;margin:28px 0 7px}
+#frequency .fr-sub{text-align:center;color:#82988a;font-size:9px;letter-spacing:.2em;margin-bottom:28px}
+#frequency .fr-screen{background:#030806;border:1px solid #536d5c;box-shadow:inset 0 0 35px #000,0 0 20px #253d2d;padding:19px 14px;text-align:center;position:relative}
+#frequency .fr-readout{font-size:clamp(34px,9vw,58px);letter-spacing:.06em;color:#a9e2b0;text-shadow:0 0 12px #65c77a;font-variant-numeric:tabular-nums}
+#frequency .fr-unit{font-size:10px;letter-spacing:.2em;color:#73977b;margin-left:8px}
+#frequency .fr-status{font-size:9px;letter-spacing:.18em;color:#8fa995;margin-top:12px;min-height:14px}
+#frequency .fr-noise{height:30px;margin-top:15px;opacity:.2;background:repeating-linear-gradient(90deg,#b7d5bb 0 1px,transparent 1px 3px);background-size:7px 100%;transition:opacity .2s}
+#frequency .fr-dial-wrap{margin:28px auto 18px;max-width:580px}
+#frequency .fr-scale{display:flex;justify-content:space-between;color:#7f9986;font-size:8px;letter-spacing:.12em;margin-bottom:10px}
+#frequency input[type=range]{width:100%;accent-color:#9cc7a2;touch-action:pan-y}
+#frequency .fr-markers{display:flex;justify-content:space-between;color:#65796b;font-size:8px;margin-top:8px}
+#frequency .fr-meter{height:5px;background:#202c25;margin:22px 0 8px;overflow:hidden}
+#frequency .fr-meter i{display:block;width:0;height:100%;background:#a5d8aa;box-shadow:0 0 12px #8fe59b;transition:width .12s}
+#frequency .fr-meter-label{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.13em;color:#7f9986}
+#frequency .fr-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:1px solid #405348;color:#718678;font-size:8px;letter-spacing:.12em}
+#frequency .fr-reset{border:1px solid #536b5b;background:transparent;color:#b7cbb9;padding:9px 12px;font-size:8px;letter-spacing:.14em}
+#frequency .fr-message{min-height:42px;text-align:center;padding:15px 4px 0;color:#b7cbb9;font:italic 14px/1.6 Georgia,serif}
+#frequency .fr-found{color:#d6e8d6;text-shadow:0 0 12px #77d68c}
+@media(max-width:480px){#frequency{padding:10px}#frequency .fr-shell{padding:15px}#frequency .fr-screen{padding:15px 8px}}
+@media(prefers-reduced-motion:reduce){#frequency *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<div id="frequency" aria-hidden="true" role="dialog" aria-modal="true" aria-label="The Frequency">
+ <div class="fr-shell">
+  <div class="fr-top"><span>ASTERISKCHAOS / RECEIVER 05</span><button class="fr-back" id="fr-close" type="button">← BACK</button></div>
+  <h2 class="fr-title">THE FREQUENCY</h2>
+  <div class="fr-sub">SHORTWAVE RECEIVER · BAND 01</div>
+  <div class="fr-screen">
+   <div><span class="fr-readout" id="fr-value">72.0</span><span class="fr-unit">MHz</span></div>
+   <div class="fr-status" id="fr-status">CARRIER NOT ACQUIRED</div>
+   <div class="fr-noise" id="fr-noise"></div>
+  </div>
+  <div class="fr-dial-wrap">
+   <div class="fr-scale"><span>70.0</span><span>75.0</span><span>80.0</span><span>85.0</span><span>90.0</span></div>
+   <input id="fr-tuner" type="range" min="700" max="900" step="1" value="720" aria-label="Tune frequency">
+   <div class="fr-markers"><span>LOW</span><span>FREQUENCY / MHz</span><span>HIGH</span></div>
+  </div>
+  <div class="fr-meter"><i id="fr-meter-fill"></i></div>
+  <div class="fr-meter-label"><span>SIGNAL STRENGTH</span><span id="fr-strength">—</span></div>
+  <div class="fr-message" id="fr-message">There is something beneath the static.</div>
+  <div class="fr-foot"><span>MANUAL TUNING ONLY</span><button class="fr-reset" id="fr-reset" type="button">RESET DIAL</button></div>
+ </div>
+</div>
+
+<script>
+(()=>{
+ const panel=document.getElementById('frequency');
+ if(!panel)return;
+ const tuner=document.getElementById('fr-tuner'),value=document.getElementById('fr-value'),status=document.getElementById('fr-status'),noise=document.getElementById('fr-noise'),fill=document.getElementById('fr-meter-fill'),strength=document.getElementById('fr-strength'),message=document.getElementById('fr-message');
+ const target=834,close=document.getElementById('fr-close');
+ let acquired=false;
+ function update(){
+  const n=Number(tuner.value),distance=Math.abs(n-target),power=Math.max(0,Math.round(100-distance*2.1));
+  value.textContent=(n/10).toFixed(1);
+  fill.style.width=power+'%';strength.textContent=power+'%';
+  noise.style.opacity=(.08+(100-power)/115).toFixed(2);
+  noise.style.backgroundPosition=(n*3)+'px 0';
+  if(distance<=1){
+   if(!acquired){acquired=true;status.textContent='CARRIER LOCKED';status.classList.add('fr-found');message.innerHTML='“...we thought the receiver had been disconnected.”<br><span style="font:9px Courier New;letter-spacing:.16em">TRANSMISSION 08.34 / RECOVERED</span>';if(typeof gtag==='function')gtag('event','frequency_signal_found',{signal_id:'084'})}
+  }else{
+   acquired=false;status.classList.remove('fr-found');
+   status.textContent=power>78?'SIGNAL NEARBY':power>42?'WEAK CARRIER DETECTED':'CARRIER NOT ACQUIRED';
+   message.textContent=power>78?'Hold the dial. Something is coming through.':power>42?'A fragment of a signal is buried here.':'There is something beneath the static.';
+  }
+ }
+ function open(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';update();tuner.focus({preventScroll:true})}
+ function closePanel(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ window.openFrequency=open;
+ tuner.addEventListener('input',update);
+ document.getElementById('fr-reset').addEventListener('click',()=>{tuner.value=720;update()});
+ close.addEventListener('click',closePanel);
+ panel.addEventListener('click',e=>{if(e.target===panel)closePanel()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closePanel()});
 })();
 </script>
 
