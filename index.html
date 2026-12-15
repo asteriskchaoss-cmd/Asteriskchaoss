@@ -824,6 +824,33 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
 .ta-cipher{display:inline-block;margin:12px 0;padding:12px 14px;border:1px solid #403d36;color:#c7b9a5;font:12px/1.8 'Courier New',monospace;letter-spacing:.14em;overflow-wrap:anywhere}
 .ta-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:54px;padding-top:15px;border-top:1px solid #393832;font:8px 'Courier New',monospace;letter-spacing:.13em;color:#77756e}
 .ta-question{font:italic 18px/1.6 Georgia,serif;color:#b88d7b;margin:22px 0}
+
+.ta-veil{cursor:text;text-decoration:underline;text-decoration-color:rgba(184,141,123,.32);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .25s,text-decoration-color .25s}
+.ta-veil:hover{color:#e0b7a2;text-decoration-color:#bd8c79}
+.ta-veil:focus-visible{outline:1px dotted #bd8c79;outline-offset:4px}
+#folio-second{position:fixed;inset:0;z-index:1200;display:none;overflow:auto;background:#11110f;color:#dedbd2;font-family:Georgia,'Times New Roman',serif}
+#folio-second.open{display:block}
+.f2-shell{width:min(1100px,100%);margin:0 auto;padding:clamp(32px,7vw,82px) clamp(20px,6vw,70px) 80px}
+.f2-top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,58px);border-bottom:1px solid #34332f;font:9px 'Courier New',monospace;letter-spacing:.16em;color:#aaa79d;position:sticky;top:0;background:rgba(17,17,15,.96);z-index:2}
+.f2-top button{border:0;background:none;color:#dedbd2;font:9px 'Courier New',monospace;letter-spacing:.12em;padding:9px 0;cursor:pointer}
+.f2-heading{font:normal clamp(38px,7vw,72px)/.98 Georgia,serif;letter-spacing:-.04em;margin:17px 0 12px;color:#efede6}
+.f2-sub{font:italic 15px/1.7 Georgia,serif;color:#aaa79d;margin:0 0 34px;max-width:650px}
+.f2-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:8px 'Courier New',monospace;letter-spacing:.15em;color:#89877f;border-top:1px solid #393832;border-bottom:1px solid #393832;padding:13px 0}
+.f2-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:clamp(28px,6vw,72px);align-items:start;margin-top:36px}
+.f2-copy h2{font:normal 24px Georgia,serif;color:#e8e5dc;margin:0 0 16px}
+.f2-copy p{font:14px/1.95 Georgia,serif;color:#c9c5bb;margin:0 0 18px}
+.f2-copy .latin{font-style:italic;color:#e0ddd4}
+.f2-note{border-left:1px solid #6c5147;padding:2px 0 2px 16px;margin:24px 0;color:#bd8c79;font:italic 13px/1.8 Georgia,serif}
+.f2-small{font:10px/1.8 'Courier New',monospace!important;color:#8f8c83!important;letter-spacing:.035em}
+.f2-plate{border:1px solid #4a4035;background:#e9e5dc;color:#28241f;padding:22px;margin:0 0 24px}
+.f2-plate .plate-label{font:8px/1.7 'Courier New',monospace;letter-spacing:.13em;color:#6c6255;text-align:center;border-bottom:1px solid #b8afa0;padding-bottom:12px;margin-bottom:18px}
+.f2-plate p{font:13px/1.85 Georgia,serif;color:#373129;margin:0 0 14px}
+.f2-plate p:last-child{margin-bottom:0}
+.f2-red{color:#8c3028!important;font-style:italic}
+.f2-cipher{display:block;margin:12px 0;padding:13px 14px;border:1px solid #403d36;color:#c7b9a5;font:11px/1.9 'Courier New',monospace;letter-spacing:.13em;overflow-wrap:anywhere}
+.f2-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:54px;padding-top:15px;border-top:1px solid #393832;font:8px 'Courier New',monospace;letter-spacing:.13em;color:#77756e}
+@media(max-width:700px){.f2-grid{grid-template-columns:1fr}.f2-plate{max-width:460px;margin:0 auto 24px}.f2-top{height:54px}.f2-copy p{font-size:13px}}
+
 @media(max-width:700px){.ta-document{grid-template-columns:1fr}.ta-seal{max-width:360px;margin:0 auto}.ta-top{height:54px}.ta-copy p{font-size:14px}}
 </style>
 <div id="the-archive" aria-hidden="true">
@@ -840,7 +867,7 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
     <p class="ta-latin">Duo signa in fragmentis memorantur. Primum custodiam significare dicitur; alterum ad Asteriscum pertinere, quamvis nulla imago eius inter exemplaria integra reperta sit.</p>
     <p class="ta-latin">Sigillum Custodiae circulo continetur. Quinque figurae lunatae circa centrum ponuntur. Lineae interiores non ubique congruunt; corrector quidam addidit: “Noli corrigere quod non intellegis.”</p>
     <p class="ta-latin">De signo invocationis pauca constant. In uno codice centrum vacuum relinquitur; in altero atramento obscuratur. Utrumque exemplar manu posteriori mutatum esse videtur.</p>
-    <div class="ta-margin">Nota marginalis, manu ignota: “Custodia cuius? Et quid extra circulum manet?”</div>
+    <div class="ta-margin">Nota marginalis, manu ignota: “Custodia cuius? Et quid <span class="ta-veil" id="folio-trigger" role="button" tabindex="0" aria-label="Inspect the damaged marginal text">extra circulum manet?</span>”</div>
     <h2>De cautione</h2>
     <p class="ta-latin">Qui haec descripsit, monet ne verba pro testimonio habeantur. Calor, sudor frigidus, febris et nausea in relationibus repetuntur; causa nusquam probatur. Odor sulphuris semel tantum memoratur, in pagina cuius atramentum postea abrasum est.</p>
     <p class="ta-latin">Nulla formula integra servata est. Nullus testis idem narrat. In margine ultima manus scripsit: “Desine, si responsum ante vocem audis.”</p>
@@ -861,17 +888,69 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
   <div class="ta-foot"><span>ASTERISKCHAOS — THE ARCHIVE</span><span>END OF PRESERVED LEAF / 001</span></div>
  </article>
 </div>
+<div id="folio-second" aria-hidden="true">
+ <div class="f2-top"><span>ASTERISKCHAOS / MANUSCRIPT FRAGMENT</span><button type="button" id="folio-close">[ RETURN ]</button></div>
+ <article class="f2-shell">
+  <div class="ta-kicker">FOLIUM II · EXEMPLAR ALTERUM · 04-B</div>
+  <h1 class="f2-heading">Vestigia<br><em>Coniurationis.</em></h1>
+  <p class="f2-sub">On the vestments, the five red impressions, and the office of the one who stood before the mark.</p>
+  <div class="f2-meta"><span>DOCUMENT 002 — DE MINISTRO ET SIGNO</span><span>LEAF CONDITION: FRAGMENTARY</span></div>
+  <div class="f2-grid">
+   <div class="f2-copy">
+    <h2>De habitu magistri</h2>
+    <p class="latin">Magister non ornatu distinguebatur, sed absentia ornamentorum. Vestis interior alba vel coloris cineris erat, longa et sine insigni; super eam pallium obscurum, fibula simplici clausum. Caput tegebat cucullus, non ad celandam faciem, sed ad lucem a fronte arcendam.</p>
+    <p>The surviving descriptions agree on a plain inner garment of undyed linen, falling below the knee, with sleeves narrow enough not to touch the written surface. Over it was worn a dark wool mantle, usually ash-grey or nearly black. The mantle had no embroidered emblem. Its only repeated feature was a narrow seam of faded red thread, interrupted five times.</p>
+    <p>A broad sash was tied at the waist. The copyists disagree about its colour: one calls it the colour of old wine, another says it was once white and had darkened with age. The hands were covered during the reading of the record; the gloves were described as linen, without rings or metal fastenings. The footwear was plain, soft-soled, and unmarked.</p>
+    <div class="f2-note">“Non vultus, non nomen, non ornamentum. Tantum officium.”<br><span class="f2-small">MARGIN: The office, not the person.</span></div>
+    <h2>De quinque vestigiis</h2>
+    <p class="latin">In exemplaribus posterioribus, quinque apices signo rubro notantur. Scriptor antiquior vocem sanguinis adhibet; pictor posterior pigmentum rubrum nominat. Utrumque testimonium ad eandem consuetudinem referri potest, sed nullum instrumentum aut vestigium corporis servatum est.</p>
+    <p>Each of the five extremities was recorded as bearing a red impression. In later copies the marks are made with mineral pigment, thinly applied and allowed to fade into the paper. The oldest account calls the colour “the remainder of a vow”; a later hand replaces this with the word “blood”. No surviving object establishes whether the earlier phrase was literal, symbolic, or deliberately altered.</p>
+    <p>The central field was left untouched. Around it, a broken circular boundary was drawn, not quite meeting at the lower edge. The five red impressions were placed at the outer points, never within the circle. A correction in the margin warns that copies which close the circle are not faithful to the oldest description.</p>
+    <h2>De ordine et silentio</h2>
+    <p>Before the reading, the room was said to be cleared of unnecessary objects. The manuscript does not preserve a reliable sequence of words, gestures, or responses. Several lines have been scraped away, and the remaining instructions contradict one another. The later compiler therefore refuses to present them as a procedure.</p>
+    <p class="latin">Si signum mutatur, testimonium mutatur. Si testimonium mutatur, quis auctor manet?</p>
+    <p class="f2-small">EDITORIAL CAUTION — The red marks shown in surviving reproductions are pigment. References to blood belong to disputed marginal accounts; they are not supported by physical evidence.</p>
+   </div>
+   <aside>
+    <div class="f2-plate">
+     <div class="plate-label">FIG. II · DESCRIPTIO VESTIMENTI<br>RECONSTRUCTION FROM THREE INCOMPLETE COPIES</div>
+     <p><strong>I.</strong> Inner linen garment — unbleached, without ornament.</p>
+     <p><strong>II.</strong> Dark mantle — ash, charcoal, or black wool; five interrupted seams of red thread.</p>
+     <p><strong>III.</strong> Hood — plain, with no mark upon the brow.</p>
+     <p><strong>IV.</strong> Sash — faded red or discoloured linen; descriptions conflict.</p>
+     <p><strong>V.</strong> Linen gloves — no rings, clasps, or metal decoration.</p>
+     <p><strong>VI.</strong> Soft, unmarked footwear.</p>
+     <p class="f2-red">The garment was not a sign of rank. It was a sign of removal.</p>
+    </div>
+    <div class="f2-note">“Quinque apparent. Unum tacet.”</div>
+    <p class="f2-small">CATALOGUER'S NOTE<br>The five impressions are consistently described, but no two surviving diagrams place the broken circle in precisely the same position.</p>
+    <div class="f2-cipher">YH VHVWLWXV QRQ HVW VDQJXLV<br>VH GHVFULSWLR QRQ HVW YHULWDV</div>
+    <p class="f2-small">TRANSCRIPTIO · CAESAR III<br>Key and intended reading not preserved in this copy.</p>
+    <p class="f2-small">A small red stain crosses the lower margin. It does not appear on the duplicate.</p>
+   </aside>
+  </div>
+  <div class="f2-foot"><span>ASTERISKCHAOS — THE ARCHIVE</span><span>END OF PRESERVED LEAF / 002</span></div>
+ </article>
+</div>
 <script>
 (()=>{
  const room=document.getElementById('the-archive');
  const open=document.getElementById('open-the-archive');
  const close=document.getElementById('close-the-archive');
  const fragments=document.getElementById('discovery-archive');
- if(!room||!open||!close)return;
+ const second=document.getElementById('folio-second');
+ const trigger=document.getElementById('folio-trigger');
+ const secondClose=document.getElementById('folio-close');
+ if(!room||!open||!close||!second||!trigger||!secondClose)return;
  function show(){room.classList.add('open');room.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus({preventScroll:true});if(typeof gtag==='function')gtag('event','restricted_archive_open',{document_id:'001'});}
  function hide(){room.classList.remove('open');room.setAttribute('aria-hidden','true');document.body.style.overflow=fragments&&fragments.classList.contains('open')?'hidden':'';open.focus({preventScroll:true});}
+ function revealSecond(){if(!room.classList.contains('open'))return;second.classList.add('open');second.setAttribute('aria-hidden','false');secondClose.focus({preventScroll:true});if(typeof gtag==='function')gtag('event','manuscript_leaf_open',{document_id:'002'});}
+ function closeSecond(){second.classList.remove('open');second.setAttribute('aria-hidden','true');trigger.focus({preventScroll:true});}
  open.addEventListener('click',show);close.addEventListener('click',hide);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&room.classList.contains('open'))hide()});
+ trigger.addEventListener('click',revealSecond);
+ trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealSecond();}});
+ secondClose.addEventListener('click',closeSecond);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&second.classList.contains('open'))closeSecond();else if(e.key==='Escape'&&room.classList.contains('open'))hide()});
 })();
 </script>
 
