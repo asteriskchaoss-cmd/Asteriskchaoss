@@ -178,7 +178,7 @@ button.v-btn{cursor:pointer}
 :root[data-theme="basement"] .filter.active,:root[data-theme="basement"] .nav.active{color:#fff}
 :root[data-theme="basement"] .enter,:root[data-theme="basement"] .theme-toggle,:root[data-theme="basement"] .instagram-link{border-color:#b00000;color:#ff2a2a}
 :root[data-theme="basement"] .hero h1,:root[data-theme="basement"] .page h2{color:#ff2a2a;text-shadow:0 0 14px rgba(255,0,0,.35)}
-:root[data-theme="basement"]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;background:repeating-linear-gradient(0deg,rgba(255,0,0,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(110,0,0,.42))}
+:root[data-theme="basement"]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;background:radial-gradient(ellipse at center,transparent 66%,rgba(75,0,0,.28))}
 :root[data-theme="xerox"]{--paper:#fff;--ink:#000;--muted:#222;--line:#000}
 :root[data-theme="xerox"] body{font-family:"Courier New",Courier,monospace}
 :root[data-theme="xerox"] header{background:#fff;border-bottom:3px solid #000}
@@ -411,21 +411,16 @@ button.v-btn{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.wc-node-open{transition:none}}
 
 /* ASTERISKCHAOS — individual theme motion */
-#basement-sigil{display:none;position:fixed;left:50%;top:50%;width:min(82vw,620px);height:min(82vw,620px);transform:translate(-50%,-50%);z-index:0;pointer-events:none;opacity:.15;filter:drop-shadow(0 0 13px rgba(210,0,0,.28));}
-#basement-sigil svg{width:100%;height:100%;overflow:visible;animation:bs-sigil-turn 76s linear infinite;}
+#basement-sigil{display:none;position:fixed;left:50%;top:50%;width:min(82vw,620px);height:min(82vw,620px);transform:translate3d(-50%,-50%,0);z-index:0;pointer-events:none;opacity:.22;}
+#basement-sigil svg{display:block;width:100%;height:100%;overflow:visible;animation:bs-sigil-turn 108s linear infinite;transform-origin:50% 50%;will-change:transform;}
 :root[data-theme="basement"] #basement-sigil{display:block}
-#basement-sigil .sigil-line{fill:none;stroke:#d00000;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
-#basement-sigil .sigil-heavy{fill:none;stroke:#ed1010;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-#basement-sigil .sigil-fill{fill:#d00000;opacity:.7}
-:root[data-theme="basement"] .hero h1,:root[data-theme="basement"] .page h2{
- animation:bs-flicker 9s steps(1,end) infinite;
-}
-:root[data-theme="basement"] .art-media{
- animation:bs-pulse 7s ease-in-out infinite;
-}
+#basement-sigil .sigil-line{fill:none;stroke:#bd0808;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+#basement-sigil .sigil-heavy{fill:none;stroke:#d10b0b;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#basement-sigil .sigil-fill{fill:#bd0808;opacity:.7}
+:root[data-theme="basement"] .hero h1,:root[data-theme="basement"] .page h2{animation:bs-flicker 9s steps(1,end) infinite}
 @keyframes bs-sigil-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes bs-flicker{0%,94%,96%,100%{opacity:1}95%{opacity:.72}97%{opacity:.9}}
-@keyframes bs-pulse{0%,100%{box-shadow:0 0 0 rgba(225,0,0,0)}50%{box-shadow:0 0 22px rgba(225,0,0,.13)}}
+@media(prefers-reduced-motion:reduce){#basement-sigil svg,:root[data-theme="basement"] .hero h1,:root[data-theme="basement"] .page h2{animation:none!important;will-change:auto}}
 
 :root[data-theme="xerox"] body::after{
  content:"";position:fixed;inset:0;z-index:149;pointer-events:none;opacity:.12;mix-blend-mode:multiply;
