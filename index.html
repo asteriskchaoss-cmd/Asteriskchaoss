@@ -818,6 +818,11 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
    {id:'w02',tier:'COMMON',title:'Dream fragment 02',body:'Someone waved from a photograph.\nI waved back before I noticed.'},
    {id:'w03',tier:'UNCOMMON',title:'Sleep transcript',body:'I woke up inside a memory\nthat did not belong to me.'},
    {id:'w04',tier:'RARE',title:'The familiar place',body:'I have never been there.\nI know exactly how to get home.'}
+  ],
+  vesper:[
+   {id:'v01',tier:'UNCOMMON',title:'Carrier 08.34',body:'A carrier was recovered by the receiver.\nThe origin field returned no result.\n\nDOCUMENT 001 — DE RITUALIBUS ASTERISCI.\nA correction was entered, then crossed out.\nThe margin was not included in the transcription.'},
+   {id:'v02',tier:'RARE',title:'The second copy',body:'DOCUMENT 002 — EXEMPLAR 04-B.\nThe second leaf was not attached to the first.\nIts cataloguing number appears only on the reverse.'},
+   {id:'v03',tier:'RARE',title:'Reverse impression',body:'The stain is older than the ink around it.\nIt was copied from a page beneath the one we have.\nNo lower page was found in the binding.'}
   ]
  };
  const root=document.documentElement,archive=document.getElementById('discovery-archive'),list=document.getElementById('da-list'),count=document.getElementById('discovery-archive-count'),reveal=document.getElementById('discovery-reveal');
@@ -828,8 +833,8 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
  const anomalies=[{id:'an001',kind:'ANOMALY',tier:'1 / 500',title:'THE INTERRUPTION',body:'The exhibition was interrupted.\nNo external cause was identified.'}];
  const getRecord=id=>anomalies.find(r=>r.id===id)||Object.values(records).flat().find(r=>r.id===id);
  let activeTab='NOTES';
- const themeNames={light:'LIGHT',dark:'DARK',basement:'BASEMENT',xerox:'XEROX',collector:'COLLECTOR',aura:'AURA',puzzle:'PUZZLE',weirdcore:'WEIRDCORE',webcore:'WEBCORE'};
- const noteOrigin=id=>{const key=id.slice(0,1);return ({l:'light',d:'dark',b:'basement',x:'xerox',c:'collector',a:'aura',p:'puzzle',w:'weirdcore'})[key]||'unknown'};
+ const themeNames={light:'LIGHT',dark:'DARK',basement:'BASEMENT',xerox:'XEROX',collector:'COLLECTOR',aura:'AURA',puzzle:'PUZZLE',weirdcore:'WEIRDCORE',webcore:'WEBCORE',vesper:'VESPER'};
+ const noteOrigin=id=>{const key=id.slice(0,1);return ({l:'light',d:'dark',b:'basement',x:'xerox',c:'collector',a:'aura',p:'puzzle',w:'weirdcore',v:'vesper'})[key]||'unknown'};
  function render(){
   count.textContent='[ '+String(found.length).padStart(2,'0')+' ]';list.innerHTML='';
   const noteIds=found.filter(id=>!anomalies.some(a=>a.id===id));const eventIds=found.filter(id=>anomalies.some(a=>a.id===id));
@@ -846,6 +851,19 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
  document.getElementById('dr-dismiss').addEventListener('click',dismiss);document.getElementById('dr-open').addEventListener('click',()=>{dismiss();openArchive()});
  function choose(theme){const pool=(records[theme]||[]).filter(r=>!found.includes(r.id));if(!pool.length)return null;const roll=Math.random();let tier=roll<.10?'COMMON':roll<.1333?'UNCOMMON':roll<.1444?'RARE':null;if(!tier)return null;const candidates=pool.filter(r=>r.tier===tier);if(!candidates.length)return null;return candidates[Math.floor(Math.random()*candidates.length)]}
  function maybeDiscover(){const theme=root.dataset.theme||'light';if(theme==='webcore')return;const r=choose(theme);if(!r)return;found.push(r.id);save();render();document.getElementById('dr-rarity').textContent=r.tier;document.getElementById('dr-title').textContent=r.title;document.getElementById('dr-copy').textContent=r.body;reveal.classList.add('open');reveal.setAttribute('aria-hidden','false');clearTimeout(revealTimer);revealTimer=setTimeout(dismiss,10500);if(typeof gtag==='function')gtag('event','archive_discovery',{record_id:r.id,rarity:r.tier,theme});}
+ window.recoverVesperRecord=function(id){
+  const r=getRecord(id);if(!r||found.includes(id))return false;
+  found.push(id);save();render();
+  if(id==='v01'){
+   document.getElementById('dr-rarity').textContent=r.tier;
+   document.getElementById('dr-title').textContent=r.title;
+   document.getElementById('dr-copy').textContent=r.body;
+   reveal.classList.add('open');reveal.setAttribute('aria-hidden','false');
+   clearTimeout(revealTimer);revealTimer=setTimeout(dismiss,12500);
+  }
+  if(typeof gtag==='function')gtag('event','archive_discovery',{record_id:r.id,rarity:r.tier,theme:'vesper'});
+  return true;
+ };
  // Global anomaly: one chance per eligible navigation, shared by every theme.
  const anomaly=document.createElement('section');anomaly.id='ac-anomaly';anomaly.setAttribute('role','dialog');anomaly.setAttribute('aria-modal','true');anomaly.setAttribute('aria-hidden','true');anomaly.innerHTML='<div class="ac-anomaly-noise"></div><div class="ac-anomaly-center"><div class="ac-anomaly-label">EXHIBITION INTERRUPTION // 001</div><div class="ac-anomaly-symbol-wrap"></div><div class="ac-anomaly-title">THE INTERRUPTION</div><div class="ac-anomaly-copy">The exhibition was interrupted.<br>No external cause was identified.</div><button class="ac-anomaly-close" type="button">[ RETURN ]</button></div><div class="ac-anomaly-code">SIGNAL LOST — ARCHIVE CONNECTION UNSTABLE</div>';
  document.body.appendChild(anomaly);
@@ -917,6 +935,7 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
 .f2-plate p:last-child{margin-bottom:0}
 .f2-red{color:#8c3028!important;font-style:italic}
 .f2-cipher{display:block;margin:12px 0;padding:13px 14px;border:1px solid #403d36;color:#c7b9a5;font:11px/1.9 'Courier New',monospace;letter-spacing:.13em;overflow-wrap:anywhere}
+.f2-veil{cursor:text;text-decoration:underline;text-decoration-color:rgba(184,141,123,.22);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .25s,text-decoration-color .25s}.f2-veil:hover,.f2-veil:focus-visible{color:#e0b7a2;text-decoration-color:#bd8c79}.f2-veil:focus-visible{outline:1px dotted #bd8c79;outline-offset:4px}
 .f2-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:54px;padding-top:15px;border-top:1px solid #393832;font:8px 'Courier New',monospace;letter-spacing:.13em;color:#77756e}
 @media(max-width:700px){.f2-grid{grid-template-columns:1fr}.f2-plate{max-width:460px;margin:0 auto 24px}.f2-top{height:54px}.f2-copy p{font-size:13px}}
 
@@ -995,7 +1014,7 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
     <p class="f2-small">CATALOGUER'S NOTE<br>The five impressions are consistently described, but no two surviving diagrams place the broken circle in precisely the same position.</p>
     <div class="f2-cipher">YH VHVWLWXV QRQ HVW VDQJXLV<br>VH GHVFULSWLR QRQ HVW YHULWDV</div>
     <p class="f2-small">TRANSCRIPTIO · CAESAR III<br>Key and intended reading not preserved in this copy.</p>
-    <p class="f2-small">A small red stain crosses the lower margin. It does not appear on the duplicate.</p>
+    <p class="f2-small"><span class="f2-veil" id="folio-stain-trigger" role="button" tabindex="0" aria-label="Inspect the red stain in the lower margin">A small red stain crosses the lower margin. It does not appear on the duplicate.</span></p>
    </aside>
   </div>
   <div class="f2-foot"><span>ASTERISKCHAOS — THE ARCHIVE</span><span>END OF PRESERVED LEAF / 002</span></div>
@@ -1010,14 +1029,16 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
  const second=document.getElementById('folio-second');
  const trigger=document.getElementById('folio-trigger');
  const secondClose=document.getElementById('folio-close');
+ const stainTrigger=document.getElementById('folio-stain-trigger');
  if(!room||!open||!close||!second||!trigger||!secondClose)return;
  function show(){room.classList.add('open');room.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus({preventScroll:true});if(typeof gtag==='function')gtag('event','restricted_archive_open',{document_id:'001'});}
  function hide(){room.classList.remove('open');room.setAttribute('aria-hidden','true');document.body.style.overflow=fragments&&fragments.classList.contains('open')?'hidden':'';open.focus({preventScroll:true});}
- function revealSecond(){if(!room.classList.contains('open'))return;second.classList.add('open');second.setAttribute('aria-hidden','false');secondClose.focus({preventScroll:true});if(typeof gtag==='function')gtag('event','manuscript_leaf_open',{document_id:'002'});}
+ function revealSecond(){if(!room.classList.contains('open'))return;second.classList.add('open');second.setAttribute('aria-hidden','false');secondClose.focus({preventScroll:true});if(typeof window.recoverVesperRecord==='function')window.recoverVesperRecord('v02');if(typeof gtag==='function')gtag('event','manuscript_leaf_open',{document_id:'002'});}
  function closeSecond(){second.classList.remove('open');second.setAttribute('aria-hidden','true');trigger.focus({preventScroll:true});}
  open.addEventListener('click',show);close.addEventListener('click',hide);
  trigger.addEventListener('click',revealSecond);
  trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealSecond();}});
+ if(stainTrigger){const inspectStain=()=>{if(typeof window.recoverVesperRecord==='function')window.recoverVesperRecord('v03');};stainTrigger.addEventListener('click',inspectStain);stainTrigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspectStain();}});}
  secondClose.addEventListener('click',closeSecond);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&second.classList.contains('open'))closeSecond();else if(e.key==='Escape'&&room.classList.contains('open'))hide()});
 })();
@@ -1114,7 +1135,7 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
   {id:'morse-07',kind:'morse',weight:2,code:'LOOK',text:'A short transmission. No station identification.'},
   {id:'vesper',kind:'morse',weight:0,code:'VESPER',text:'“...we thought the receiver had been disconnected.”',secret:true}
  ];
- let acquired=false,activeSignal=null,target=834,audioContext=null,currentOscillator=null,playing=false,playTimer=null,lastSignal='',openCount=0;
+ let acquired=false,activeSignal=null,target=834,audioContext=null,currentOscillator=null,playing=false,playTimer=null,lastSignal='',openCount=0,staticSource=null,staticGain=null,staticFilter=null;
  try{openCount=Number(localStorage.getItem('asteriskchaos-frequency-count')||0)||0}catch(e){}
  function weightedSignal(){
   // The hidden VESPER carrier is deliberately uncommon; its chance rises only slightly with repeated visits.
@@ -1130,6 +1151,33 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
  function stopMorse(){
   if(currentOscillator){try{currentOscillator.stop()}catch(e){}currentOscillator=null}
   clearTimeout(playTimer);playing=false;listen.disabled=false;listen.textContent='REPLAY SIGNAL';
+ }
+ function startStatic(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  try{
+   audioContext=audioContext||new AudioContextClass();
+   const begin=()=>{
+    if(staticSource||!panel.classList.contains('open'))return;
+    const length=audioContext.sampleRate*2,buffer=audioContext.createBuffer(1,length,audioContext.sampleRate),data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.72;
+    staticSource=audioContext.createBufferSource();staticSource.buffer=buffer;staticSource.loop=true;
+    staticFilter=audioContext.createBiquadFilter();staticFilter.type='bandpass';staticFilter.frequency.value=1250;staticFilter.Q.value=.62;
+    staticGain=audioContext.createGain();staticGain.gain.value=0;
+    staticSource.connect(staticFilter);staticFilter.connect(staticGain);staticGain.connect(audioContext.destination);
+    staticSource.start();
+    staticGain.gain.setTargetAtTime(.042,audioContext.currentTime,.22);
+   };
+   if(audioContext.state==='suspended')audioContext.resume().then(begin).catch(()=>{});else begin();
+  }catch(e){}
+ }
+ function setStaticLevel(level){
+  if(staticGain&&audioContext)staticGain.gain.setTargetAtTime(level,audioContext.currentTime,.12);
+ }
+ function stopStatic(){
+  if(staticGain&&audioContext)staticGain.gain.setTargetAtTime(0,audioContext.currentTime,.08);
+  if(staticSource){try{staticSource.stop(audioContext.currentTime+.35)}catch(e){}}
+  staticSource=null;staticGain=null;staticFilter=null;
  }
  function playMorse(){
   if(!acquired||!activeSignal||activeSignal.kind!=='morse'||playing)return;
@@ -1163,7 +1211,7 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
   activeSignal=weightedSignal();lastSignal=activeSignal.id;
   // Every visit gets a new carrier. The hidden VESPER signal remains at its original coordinate.
   target=activeSignal.secret?834:Math.floor(700+Math.random()*201);
-  acquired=false;stopMorse();listen.hidden=true;audioState.textContent='';status.textContent='SCANNING BAND';status.classList.remove('fr-found');
+  acquired=false;stopMorse();setStaticLevel(.042);listen.hidden=true;audioState.textContent='';status.textContent='SCANNING BAND';status.classList.remove('fr-found');
   message.textContent='The band is open. Nothing is guaranteed to answer.';
   tuner.value=700;value.textContent='70.0';noise.style.opacity='.32';noise.style.backgroundPosition='0 0';
  }
@@ -1175,27 +1223,27 @@ if(location.hash==='#void'||location.hash==='#void-reset'){if(location.hash==='#
   noise.style.backgroundPosition=(n*3)+'px 0';
   if(distance<=0){
    if(!acquired){
-    acquired=true;status.textContent='CARRIER LOCKED';status.classList.add('fr-found');
+    acquired=true;setStaticLevel(.012);status.textContent='CARRIER LOCKED';status.classList.add('fr-found');
     if(activeSignal.kind==='silence'){
      message.textContent='Carrier locked. No voice. No sequence. Only the open line.';
     }else{
      message.textContent=activeSignal.text;
      if(activeSignal.kind==='morse')listen.hidden=false;
     }
-    if(activeSignal.secret){if(typeof gtag==='function')gtag('event','frequency_signal_found',{signal_id:'084'})}
+    if(activeSignal.secret){if(typeof window.recoverVesperRecord==='function')window.recoverVesperRecord('v01');if(typeof gtag==='function')gtag('event','frequency_signal_found',{signal_id:'084'})}
     else if(typeof gtag==='function')gtag('event','frequency_signal_found',{signal_id:activeSignal.id});
     if(activeSignal.kind==='morse')playMorse();
    }
   }else if(acquired){
-   stopMorse();acquired=false;listen.hidden=true;audioState.textContent='';status.classList.remove('fr-found');status.textContent='SCANNING BAND';message.textContent='The carrier has slipped away.';
+   stopMorse();acquired=false;setStaticLevel(.042);listen.hidden=true;audioState.textContent='';status.classList.remove('fr-found');status.textContent='SCANNING BAND';message.textContent='The carrier has slipped away.';
   }
  }
  function open(){
   chooseCarrier();
   openCount++;try{localStorage.setItem('asteriskchaos-frequency-count',String(openCount))}catch(e){}
-  panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';update();tuner.focus({preventScroll:true});
+  panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';startStatic();update();tuner.focus({preventScroll:true});
  }
- function closePanel(){stopMorse();panel.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ function closePanel(){stopMorse();stopStatic();panel.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  window.openFrequency=open;
  tuner.addEventListener('input',update);
  listen.addEventListener('click',playMorse);
