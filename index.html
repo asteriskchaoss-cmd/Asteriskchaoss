@@ -474,6 +474,118 @@ button.v-btn{cursor:pointer}
  :root[data-theme="puzzle"] body::before,:root[data-theme="puzzle"] .feature-frame img{animation:none!important}
 }
 
+
+/* ASTERISKCHAOS — landscape layout corrections */
+@media (orientation:landscape) and (max-height:700px) {
+  /* Keep the landing composition clear of the browser's shorter viewport. */
+  #landing {
+    min-height:100svh;
+    padding:18px 24px;
+  }
+  .landing-top { top:14px; }
+  .landing-bottom { bottom:12px; }
+  .symbol { width:clamp(52px,9vh,72px); height:clamp(52px,9vh,72px); margin-bottom:14px; }
+  .rule { margin:20px auto; }
+  .enter { padding:11px 28px; }
+
+  /* Arrange the About cards on a shared grid instead of letting inline
+     elements wrap at unrelated widths (the GAMES card was drifting). */
+  #about {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    column-gap:14px;
+    row-gap:14px;
+  }
+  #about > .eyebrow,
+  #about > h2,
+  #about > .about-symbol,
+  #about > p {
+    grid-column:1 / -1;
+  }
+  #about > .instagram-link,
+  #about > .support-btn {
+    display:flex;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    min-height:76px;
+    margin:0;
+    padding:13px 14px;
+    gap:12px;
+    align-self:stretch;
+  }
+  #about > .instagram-link > span:nth-child(2),
+  #about > .support-btn > span {
+    min-width:0;
+  }
+  #about > .instagram-link strong,
+  #about > .support-btn strong {
+    overflow-wrap:anywhere;
+    line-height:1.45;
+  }
+  #about > .support {
+    grid-column:span 2;
+    min-width:0;
+    margin:0;
+    align-self:stretch;
+    gap:8px 14px;
+  }
+  #about > .support .instagram-link {
+    min-height:76px;
+    margin:0;
+    padding:13px 14px;
+  }
+  #about > #pix-qr {
+    grid-column:1 / -1;
+  }
+
+  /* The sigil belongs to the page's visual layer, not the viewport center.
+     This prevents it from appearing to float into the middle while scrolling. */
+  #basement-sigil {
+    position:absolute;
+    top:clamp(220px,38vh,420px);
+    width:min(56vw,440px);
+    height:min(56vw,440px);
+  }
+
+  /* Give the secret room's three-column gallery enough room in landscape. */
+  .v-wrap { padding:8px 10px 28px; }
+  .v-grid {
+    grid-template-columns:82px minmax(0,1fr) 82px;
+    gap:8px;
+  }
+  .v-col { min-width:0; padding:6px 3px; }
+  .v-btn { width:74px; font-size:7px; }
+  .v-stamps { gap:12px 10px; padding:5px; }
+  .v-stamp { width:clamp(82px,12vw,132px); }
+  .v-side svg { width:clamp(48px,6vw,68px); height:clamp(48px,6vw,68px); }
+  .v-side p { font-size:10px; }
+  .v-head { padding:7px 10px; }
+  .v-marq { margin:7px 0 5px; }
+  .v-nav { margin:7px 0 10px; gap:12px; }
+}
+
+/* On very narrow landscape phones, use two card columns rather than squeeze labels. */
+@media (orientation:landscape) and (max-height:520px) and (max-width:900px) {
+  #about { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #about > .support { grid-column:1 / -1; }
+  #about > .instagram-link,
+  #about > .support-btn { min-height:68px; }
+  .v-grid { grid-template-columns:1fr; }
+  .v-col {
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+    border:0;
+    border-top:1px solid #e10000;
+    border-bottom:1px solid #e10000;
+  }
+  .v-side svg { width:48px; height:48px; }
+  .v-side p { flex-basis:100%; }
+  .v-stamp { width:clamp(76px,17vw,112px); }
+}
+
 </style>
 <!-- Google Analytics -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VZJ34Q1N44"></script>
