@@ -756,7 +756,7 @@ html[data-theme="christmas"] body{
   linear-gradient(180deg,#170509 0%,#100306 48%,#090204 100%)!important;
  background-attachment:fixed!important;color:#eee1df
 }
-html[data-theme="christmas"] body:before,html[data-theme="christmas"] body:after{content:"";position:fixed;inset:-18vh -5vw;pointer-events:none;z-index:9997;background-repeat:repeat;will-change:transform;}
+html[data-theme="christmas"] body:before,html[data-theme="christmas"] body:after{content:"";position:fixed;inset:-18vh -5vw;pointer-events:none;z-index:-1;background-repeat:repeat;will-change:transform;}
 /* fine snow: tiny flakes and occasional glints */
 html[data-theme="christmas"] body:before{
  opacity:.62;background-size:190px 230px;
@@ -782,7 +782,7 @@ html[data-theme="christmas"] .category,html[data-theme="christmas"] .number,html
 html[data-theme="christmas"] .symbol,html[data-theme="christmas"] .brand-mark{filter:drop-shadow(0 0 5px rgba(190,35,48,.5)) drop-shadow(0 0 17px rgba(115,7,25,.38))}
 html[data-theme="christmas"] #toast{border-color:rgba(174,45,58,.8);box-shadow:0 0 25px rgba(120,5,24,.25)}
 /* drifting glass ornaments */
-#ac-christmas-ornaments{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9996}
+#ac-christmas-ornaments{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 #ac-christmas-ornaments .ac-bauble{position:absolute;top:-16vh;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;opacity:var(--opacity);background:radial-gradient(circle at 31% 24%,rgba(255,235,225,.95) 0 3%,rgba(255,255,255,.35) 5%,transparent 17%),radial-gradient(circle at 35% 30%,#d96a6b 0,#8c1022 27%,#450713 63%,#160308 100%);box-shadow:inset -5px -8px 13px rgba(0,0,0,.55),inset 3px 3px 8px rgba(255,210,205,.26),0 0 15px rgba(135,8,30,.23);animation:acBaubleFall var(--duration) linear var(--delay) infinite}
 #ac-christmas-ornaments .ac-bauble:before{content:"";position:absolute;width:25%;height:10%;left:37.5%;top:-8%;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#80604b,#d4b38a,#76533d)}
 #ac-christmas-ornaments .ac-bauble:after{content:"";position:absolute;left:49%;top:-24%;height:18%;border-left:1px solid rgba(210,177,151,.65)}
